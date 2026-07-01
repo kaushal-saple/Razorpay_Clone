@@ -1,6 +1,8 @@
 spring:
   application:
     name: razorpayClone
+
+
   datasource:
     url: jdbc:postgresql://localhost:5432/razorpayDB
     username: postgres
@@ -10,6 +12,10 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
     show-sql: true
     hibernate:
-      ddl-auto: create
+      ddl-auto: create-drop
+
+
+
