@@ -1,12 +1,13 @@
 package com.Kaushal.razorpayClone.merchant.entity;
 
+import com.Kaushal.razorpayClone.common.entity.BaseEntity;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
-public class Customer {
+public class Customer extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

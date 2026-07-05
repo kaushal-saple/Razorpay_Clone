@@ -1,5 +1,6 @@
-package com.Kaushal.razorpayClone.payment;
+package com.Kaushal.razorpayClone.payment.entity;
 
+import com.Kaushal.razorpayClone.common.entity.BaseEntity;
 import com.Kaushal.razorpayClone.common.entity.Money;
 import com.Kaushal.razorpayClone.common.enums.PaymentMethod;
 import com.Kaushal.razorpayClone.common.enums.PaymentStatus;
@@ -18,7 +19,7 @@ import java.util.UUID;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class Payment {
+public class Payment extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;

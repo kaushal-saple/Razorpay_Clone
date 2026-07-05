@@ -1,5 +1,6 @@
-package com.Kaushal.razorpayClone.payment;
+package com.Kaushal.razorpayClone.payment.entity;
 
+import com.Kaushal.razorpayClone.common.entity.BaseEntity;
 import com.Kaushal.razorpayClone.common.entity.Money;
 import com.Kaushal.razorpayClone.common.enums.OrderStatus;
 import jakarta.persistence.*;
@@ -18,7 +19,11 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class OrderRecord {
+@Table(name = "order_record", indexes = {
+        @Index(name = "idx_order_id_merchant_id" , columnList = "id,merchant_id"),
+        @Index(name="idx_order_merchant_id", columnList = "merchant_id")
+})
+public class OrderRecord extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -28,7 +33,7 @@ public class OrderRecord {
     private UUID merchantId;
 
     @Embedded
-    private Money money;
+    private Money amount;
 
     @Column(length = 100)
     private String receipt;

@@ -1,5 +1,6 @@
 package com.Kaushal.razorpayClone.operations.entity;
 
+import com.Kaushal.razorpayClone.common.entity.BaseEntity;
 import com.Kaushal.razorpayClone.common.entity.Money;
 import com.Kaushal.razorpayClone.common.enums.SettlementStatus;
 import jakarta.persistence.*;
@@ -9,7 +10,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "settlement")
-public class Settlement {
+public class Settlement extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

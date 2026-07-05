@@ -7,6 +7,7 @@ import com.Kaushal.razorpayClone.merchant.dto.request.MerchantSignupRequest;
 import com.Kaushal.razorpayClone.merchant.dto.response.MerchantResponse;
 import com.Kaushal.razorpayClone.merchant.entity.AppUser;
 import com.Kaushal.razorpayClone.merchant.entity.Merchant;
+import com.Kaushal.razorpayClone.merchant.mapper.MerchantMapper;
 import com.Kaushal.razorpayClone.merchant.repository.AppUserRepository;
 import com.Kaushal.razorpayClone.merchant.repository.MerchantRepository;
 import com.Kaushal.razorpayClone.merchant.service.AuthService;
@@ -21,6 +22,7 @@ public class AuthServiceImpl implements AuthService {
 
     private final MerchantRepository merchantRepository;
     private final AppUserRepository appUserRepository;
+    private final MerchantMapper merchantMapper;
 
 
 
@@ -41,7 +43,6 @@ public class AuthServiceImpl implements AuthService {
                 .build();
 
         merchantRepository.save(merchant);
-
         AppUser  appUser = AppUser.builder()
                 .email(request.email())
                 .passwordHash(request.password())
@@ -50,14 +51,7 @@ public class AuthServiceImpl implements AuthService {
                 .build();
 
         appUserRepository.save(appUser);
+        return merchantMapper.toResponse(merchant);
 
-
-        return new MerchantResponse(merchant.getId(),
-                merchant.getName(),
-                merchant.getEmail(),
-                merchant.getBusinessName(),
-                merchant.getBusinessType(),
-                merchant.getMerchantStatus()
-        );
     }
 }

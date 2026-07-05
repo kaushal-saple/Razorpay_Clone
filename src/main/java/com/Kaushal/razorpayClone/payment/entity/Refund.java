@@ -1,5 +1,6 @@
-package com.Kaushal.razorpayClone.payment;
+package com.Kaushal.razorpayClone.payment.entity;
 
+import com.Kaushal.razorpayClone.common.entity.BaseEntity;
 import com.Kaushal.razorpayClone.common.entity.Money;
 import com.Kaushal.razorpayClone.common.enums.RefundStatus;
 import jakarta.persistence.*;
@@ -17,7 +18,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Refund {
+public class Refund extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

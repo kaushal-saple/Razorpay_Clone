@@ -1,5 +1,6 @@
 package com.Kaushal.razorpayClone.vault.entity;
 
+import com.Kaushal.razorpayClone.common.entity.BaseEntity;
 import jakarta.persistence.*;
 
 
@@ -8,7 +9,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name="card_token")
-public class CardToken {
+public class CardToken extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy= GenerationType.UUID)

@@ -1,5 +1,6 @@
 package com.Kaushal.razorpayClone.merchant.entity;
 
+import com.Kaushal.razorpayClone.common.entity.BaseEntity;
 import com.Kaushal.razorpayClone.common.enums.BusinessType;
 import com.Kaushal.razorpayClone.common.enums.MerchantStatus;
 import jakarta.persistence.*;
@@ -16,7 +17,10 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Merchant {
+@Table(name = "merchant", indexes = {
+        @Index(name = "idx_merchant_status", columnList = "status")
+})
+public class Merchant extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

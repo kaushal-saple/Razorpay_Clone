@@ -1,6 +1,7 @@
 package com.Kaushal.razorpayClone.common.entity;
 
 import jakarta.persistence.Embeddable;
+import jakarta.persistence.MappedSuperclass;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -11,6 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode
+@MappedSuperclass
 public class Money {
     private int amountUnits;
     private String currency;

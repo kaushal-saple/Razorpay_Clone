@@ -1,10 +1,12 @@
 package com.Kaushal.razorpayClone.merchant.entity;
 
+import com.Kaushal.razorpayClone.common.entity.BaseEntity;
 import com.Kaushal.razorpayClone.common.enums.Environment;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
@@ -13,7 +15,12 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ApiKey {
+@Table(name = "apiKey",
+        indexes = {
+                @Index(name = "idx_api_key_merchant_env", columnList = "merchant_id, environment, enabled")
+        }
+)
+public class ApiKey extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -40,8 +47,8 @@ public class ApiKey {
     @Builder.Default
     private boolean enabled = true;
 
-    private LocalDate lastUsedAt;
-    private LocalDate rotatedAt;
-    private LocalDate gracePeriodExpiresAt;
+    private LocalDateTime lastUsedAt;
+    private LocalDateTime rotatedAt;
+    private LocalDateTime gracePeriodExpiresAt;
 
 }
