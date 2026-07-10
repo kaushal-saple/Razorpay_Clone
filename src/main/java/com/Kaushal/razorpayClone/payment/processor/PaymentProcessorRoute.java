@@ -5,9 +5,11 @@ import com.Kaushal.razorpayClone.payment.gateway.dto.PaymentResult;
 import com.Kaushal.razorpayClone.payment.processor.dto.PaymentProcessorRequest;
 import com.Kaushal.razorpayClone.payment.processor.dto.PaymentProcessorResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
 
 import java.util.Map;
 
+@Component
 @RequiredArgsConstructor
 public class PaymentProcessorRoute {
 
